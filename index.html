@@ -53,7 +53,6 @@
     .nav-actions { display: flex; align-items: center; gap: 4px; }
     .nav-actions a {
       color: rgba(255,255,255,0.75); font-size: 14px; text-decoration: none;
-      /* 44×44 touch target */
       display: flex; align-items: center; justify-content: center;
       width: 44px; height: 44px;
     }
@@ -72,7 +71,6 @@
       font-size: 17px; font-weight: 600; letter-spacing: -0.374px; color: var(--ink);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%;
     }
-    /* inline links — hidden on mobile, shown ≥640px */
     .sub-nav-links { display: none; align-items: center; gap: 20px; }
     .sub-nav-link {
       font-size: 14px; font-weight: 400; letter-spacing: -0.224px; color: var(--primary);
@@ -93,7 +91,7 @@
     /* ─── PAGE OFFSET ─────────────────────────────────────────────── */
     .page { padding-top: 96px; }
 
-    /* ─── TILES — mobile-first padding ───────────────────────────── */
+    /* ─── TILES ───────────────────────────────────────────────────── */
     .tile {
       width: 100%; padding: 48px 16px;
       display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -115,7 +113,7 @@
       letter-spacing: -2px; line-height: 1;
     }
 
-    /* ─── HERO TYPE — mobile base ─────────────────────────────────── */
+    /* ─── HERO TYPE ───────────────────────────────────────────────── */
     .hero-eyebrow {
       font-size: 17px; font-weight: 600; letter-spacing: 0.231px;
       color: var(--ink); margin-bottom: 8px;
@@ -153,7 +151,6 @@
     }
     .btn-ghost:active { transform: scale(0.95); opacity: 0.75; }
 
-    /* mobile: stack CTAs full-width; wider: side-by-side */
     .cta-row {
       display: flex; flex-direction: column; gap: 12px;
       width: 100%; max-width: 340px;
@@ -183,7 +180,7 @@
       min-height: 44px; margin-top: 16px;
     }
 
-    /* ─── CONTACT ROWS — iOS settings-style tap rows ─────────────── */
+    /* ─── CONTACT ROWS ────────────────────────────────────────────── */
     .contact-list {
       width: 100%; max-width: 560px;
       display: flex; flex-direction: column; gap: 2px; margin-top: 24px;
@@ -213,7 +210,7 @@
     }
     .contact-chevron { font-size: 11px; color: var(--ink-48); flex-shrink: 0; }
 
-    /* ─── SOCIAL GRID — 4 cols, pill-shaped chips ─────────────────── */
+    /* ─── SOCIAL GRID ─────────────────────────────────────────────── */
     .social-grid {
       width: 100%; max-width: 400px;
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -256,7 +253,6 @@
       padding: 40px 16px calc(40px + env(safe-area-inset-bottom));
     }
     .footer-divider { height: 1px; background: var(--hairline); margin-bottom: 28px; }
-    /* 2-col on mobile, 4-col on wider */
     .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
     .footer-col-title {
       font-size: 14px; font-weight: 600; letter-spacing: -0.224px;
@@ -271,7 +267,7 @@
     .footer-legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hairline); }
     .footer-fine { font-size: 12px; letter-spacing: -0.12px; color: var(--ink-48); line-height: 1.5; }
 
-    /* ─── STICKY BAR — home indicator safe area ───────────────────── */
+    /* ─── STICKY BAR ──────────────────────────────────────────────── */
     .sticky-bar {
       position: fixed; left: 0; right: 0; bottom: 0;
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -312,27 +308,286 @@
     .d1{animation-delay:.05s} .d2{animation-delay:.15s} .d3{animation-delay:.25s}
     .d4{animation-delay:.38s} .d5{animation-delay:.50s} .d6{animation-delay:.62s}
 
+    /* ─── CHATBOT ─────────────────────────────────────────────────── */
+
+    /* Floating trigger button */
+    .chat-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(0, 102, 204, 0.40);
+      z-index: 110;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(.22,.68,0,1.2), box-shadow 0.2s;
+    }
+    .chat-fab:active { transform: scale(0.92); }
+    .chat-fab.is-open { background: var(--ink); box-shadow: 0 4px 20px rgba(0,0,0,0.28); }
+    .chat-fab .fab-icon-open,
+    .chat-fab .fab-icon-close { transition: opacity 0.18s, transform 0.18s; position: absolute; }
+    .chat-fab .fab-icon-close { opacity: 0; transform: rotate(-45deg) scale(0.7); }
+    .chat-fab.is-open .fab-icon-open  { opacity: 0; transform: rotate(45deg) scale(0.7); }
+    .chat-fab.is-open .fab-icon-close { opacity: 1; transform: rotate(0deg) scale(1); }
+
+    /* Unread badge */
+    .chat-badge {
+      position: absolute; top: -3px; right: -3px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #ff3b30; border: 2px solid #fff;
+      font-size: 9px; font-weight: 700; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .chat-badge.hidden { opacity: 0; transform: scale(0); }
+
+    /* Chat window */
+    .chat-window {
+      position: fixed;
+      right: 16px;
+      bottom: calc(140px + env(safe-area-inset-bottom));
+      width: calc(100vw - 32px);
+      max-width: 360px;
+      height: 500px;
+      max-height: calc(100vh - 200px);
+      background: var(--canvas);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-product), 0 0 0 1px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 109;
+      /* closed state */
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.97);
+      transform-origin: bottom right;
+      transition: opacity 0.25s cubic-bezier(.22,.68,0,1.1),
+                  transform 0.25s cubic-bezier(.22,.68,0,1.1);
+    }
+    .chat-window.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Header */
+    .chat-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .chat-header-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: #fff; flex-shrink: 0;
+    }
+    .chat-header-info { flex: 1; min-width: 0; }
+    .chat-header-name {
+      font-size: 14px; font-weight: 600; color: #fff;
+      letter-spacing: -0.224px; line-height: 1.2;
+    }
+    .chat-header-status {
+      font-size: 11px; color: rgba(255,255,255,0.72);
+      display: flex; align-items: center; gap: 4px; margin-top: 2px;
+    }
+    .chat-header-status::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: #34c759; flex-shrink: 0;
+    }
+    .chat-header-close {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+      color: #fff; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s;
+    }
+    .chat-header-close:active { background: rgba(255,255,255,0.28); }
+
+    /* Messages area */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+      background: var(--parchment);
+    }
+    .chat-messages::-webkit-scrollbar { width: 0; }
+
+    /* Bubble base */
+    .chat-bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      letter-spacing: -0.12px;
+      animation: bubbleIn 0.28s cubic-bezier(.22,.68,0,1.2) both;
+    }
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Bot bubble */
+    .chat-bubble-bot {
+      background: var(--canvas);
+      color: var(--ink);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      align-self: flex-start;
+    }
+
+    /* User bubble */
+    .chat-bubble-user {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+      align-self: flex-end;
+    }
+
+    /* Typing indicator */
+    .chat-typing {
+      display: flex; align-items: center; gap: 4px;
+      padding: 10px 14px;
+      background: var(--canvas);
+      border-radius: 18px; border-bottom-left-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      align-self: flex-start;
+      animation: bubbleIn 0.28s cubic-bezier(.22,.68,0,1.2) both;
+    }
+    .chat-typing span {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ink-48);
+      animation: typingDot 1.2s infinite ease-in-out;
+    }
+    .chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+    .chat-typing span:nth-child(3) { animation-delay: 0.30s; }
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Preset chips */
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 2px 0 4px;
+      align-self: flex-start;
+      max-width: 100%;
+      animation: bubbleIn 0.32s cubic-bezier(.22,.68,0,1.2) both;
+      animation-delay: 0.15s;
+    }
+    .chat-chip {
+      padding: 7px 13px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s, color 0.12s, transform 0.12s;
+    }
+    .chat-chip:active { transform: scale(0.95); }
+    .chat-chip:hover  { background: var(--primary); color: #fff; }
+
+    /* Footer area */
+    .chat-footer {
+      flex-shrink: 0;
+      background: var(--canvas);
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Input row */
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 9px 14px;
+      border: 1.5px solid var(--hairline);
+      border-radius: var(--r-pill);
+      background: var(--parchment);
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: -0.12px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+      min-width: 0;
+    }
+    .chat-input:focus { border-color: var(--primary); }
+    .chat-input::placeholder { color: var(--ink-48); }
+    .chat-send {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s, opacity 0.12s;
+    }
+    .chat-send:active { transform: scale(0.92); }
+    .chat-send:disabled { opacity: 0.4; cursor: default; }
+
+    /* Call fallback */
+    .chat-call-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px 10px;
+      font-size: 12px;
+      color: var(--ink-48);
+      letter-spacing: -0.12px;
+      text-decoration: none;
+      border-top: 1px solid var(--hairline);
+      transition: color 0.12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chat-call-fallback i { font-size: 11px; }
+    .chat-call-fallback:hover { color: var(--primary); }
+
     /* ═══════════════════════════════════════════════════════════════
        SCALE UP — mobile-first breakpoints
     ═══════════════════════════════════════════════════════════════ */
-
-    /* 480px — large small phone */
     @media (min-width: 480px) {
       .tile { padding: 56px 22px; }
       .hero-h1 { font-size: 40px; }
       .tile-h2 { font-size: 34px; }
-      /* CTAs go side-by-side */
       .cta-row { flex-direction: row; width: auto; max-width: none; }
-      .cta-row .btn-primary,
-      .cta-row .btn-ghost { width: auto; }
+      .cta-row .btn-primary, .cta-row .btn-ghost { width: auto; }
     }
-
-    /* 640px — tablet portrait */
     @media (min-width: 640px) {
       .tile { padding: 64px 28px; }
       .sub-nav { padding: 0 22px; }
       .sub-nav-title { font-size: 21px; }
-      /* show inline nav links */
       .sub-nav-links { display: flex; }
       .hero-h1  { font-size: 48px; }
       .hero-sub { font-size: 21px; }
@@ -343,8 +598,6 @@
       .social-grid { max-width: 480px; gap: 12px; }
       .map-wrap iframe { height: 220px; }
     }
-
-    /* 834px — tablet landscape */
     @media (min-width: 834px) {
       .global-nav, .sub-nav { padding: 0 28px; }
       .tile { padding: 80px 32px; }
@@ -356,8 +609,6 @@
       .map-wrap iframe { height: 240px; }
       .footer-grid { grid-template-columns: repeat(4, 1fr); }
     }
-
-    /* 1068px — desktop: contact rows go 2-col grid */
     @media (min-width: 1068px) {
       .global-nav, .sub-nav { padding: 0 48px; }
       .contact-list {
@@ -385,7 +636,6 @@
 
   <!-- SUB-NAV -->
   <nav class="sub-nav" aria-label="Section">
-    <!-- ▸ EDIT name -->
     <span class="sub-nav-title">Alexandra Morgan</span>
     <div class="sub-nav-links">
       <a href="#contact"  class="sub-nav-link">Contact</a>
@@ -399,16 +649,11 @@
 
   <div class="page">
 
-    <!-- TILE 1 — HERO (Light) -->
+    <!-- TILE 1 — HERO -->
     <section class="tile tile-light" style="padding-top:40px; padding-bottom:56px;">
       <div class="avatar fu d1">
-        <!--
-          ▸ Replace with:
-          <img src="photo.jpg" alt="Alexandra Morgan" style="width:100%;height:100%;object-fit:cover;">
-        -->
         <span class="avatar-mono">AM</span>
       </div>
-      <!-- ▸ EDIT -->
       <p class="hero-eyebrow fu d2">Private Equity &amp; Strategy</p>
       <h1 class="hero-h1 fu d3">Alexandra Morgan</h1>
       <p class="hero-sub fu d4">Managing Director, Axiom Ventures.</p>
@@ -417,7 +662,6 @@
           <i class="fa-solid fa-address-book" style="font-size:14px;"></i>
           Save to Contacts
         </button>
-        <!-- ▸ EDIT WhatsApp number -->
         <a href="https://wa.me/919999999999?text=Hi%2C%20reaching%20out%20from%20your%20digital%20card." target="_blank" rel="noopener" class="btn-ghost">
           <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i>
           Message
@@ -425,13 +669,12 @@
       </div>
     </section>
 
-    <!-- TILE 2 — ABOUT (Dark) -->
+    <!-- TILE 2 — ABOUT -->
     <section class="tile tile-dark">
       <h2 class="tile-h2 tile-h2-dark">Investments.<br>Strategy.<br>Impact.</h2>
       <p class="tile-lead tile-lead-dark" style="margin-top:12px;">
         Two decades building the future of private equity.
       </p>
-      <!-- ▸ EDIT bio -->
       <p class="tile-body tile-body-dark">
         Alexandra leads Axiom Ventures' portfolio strategy across emerging markets — focused on high-conviction investments at the intersection of technology and enterprise transformation.
       </p>
@@ -440,12 +683,11 @@
       </a>
     </section>
 
-    <!-- TILE 3 — CONTACT (Parchment) -->
+    <!-- TILE 3 — CONTACT -->
     <section class="tile tile-parchment" id="contact">
       <h2 class="tile-h2">Get in touch.</h2>
       <p class="tile-lead" style="margin-bottom:0;">Every conversation starts somewhere.</p>
       <div class="contact-list">
-        <!-- ▸ EDIT all contact details -->
         <a href="tel:+919999999999" class="contact-row">
           <div class="contact-row-left">
             <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
@@ -466,7 +708,6 @@
           </div>
           <i class="fa-solid fa-chevron-right contact-chevron"></i>
         </a>
-        <!-- ▸ EDIT WhatsApp number -->
         <a href="https://wa.me/919999999999" target="_blank" rel="noopener" class="contact-row">
           <div class="contact-row-left">
             <div class="contact-icon"><i class="fa-brands fa-whatsapp" style="font-size:18px;"></i></div>
@@ -477,7 +718,6 @@
           </div>
           <i class="fa-solid fa-chevron-right contact-chevron"></i>
         </a>
-        <!-- ▸ EDIT website -->
         <a href="https://axiomventures.com" target="_blank" rel="noopener" class="contact-row">
           <div class="contact-row-left">
             <div class="contact-icon"><i class="fa-solid fa-globe"></i></div>
@@ -491,12 +731,11 @@
       </div>
     </section>
 
-    <!-- TILE 4 — SOCIAL (Dark 2) -->
+    <!-- TILE 4 — SOCIAL -->
     <section class="tile tile-dark-2" id="social">
       <h2 class="tile-h2 tile-h2-dark">Connect.</h2>
       <p class="tile-lead tile-lead-dark" style="margin-bottom:0;">Find me across the web.</p>
       <div class="social-grid">
-        <!-- ▸ EDIT all social links -->
         <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="social-chip">
           <i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span>
         </a>
@@ -524,18 +763,16 @@
       </div>
     </section>
 
-    <!-- TILE 5 — LOCATION (Light) -->
+    <!-- TILE 5 — LOCATION -->
     <section class="tile tile-light" id="location">
       <h2 class="tile-h2">Where to find us.</h2>
       <p class="tile-lead" style="margin-bottom:0;">Our doors are always open.</p>
       <div class="map-wrap">
-        <!-- ▸ EDIT map src -->
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5073568!2d82.97326!3d25.31752!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e2db76febcf4d%3A0x98a5c6c2ab72e9f0!2sVaranasi%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000"
           allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           title="Office location"
         ></iframe>
-        <!-- ▸ EDIT address -->
         <div class="map-addr">
           <i class="fa-solid fa-location-dot"></i>
           <div>
@@ -551,7 +788,6 @@
       <div class="footer-divider"></div>
       <div class="footer-grid">
         <div>
-          <!-- ▸ EDIT -->
           <p class="footer-col-title">Axiom Ventures</p>
           <a href="https://axiomventures.com" target="_blank" rel="noopener" class="footer-link">Website</a>
           <a href="mailto:hello@axiomventures.com" class="footer-link">Email us</a>
@@ -585,7 +821,6 @@
   <!-- STICKY BAR -->
   <div class="sticky-bar" role="complementary" aria-label="Quick save">
     <div class="sticky-text">
-      <!-- ▸ EDIT -->
       <div class="sticky-name">Alexandra Morgan</div>
       <div class="sticky-role">Managing Director · Axiom Ventures</div>
     </div>
@@ -597,8 +832,61 @@
 
   <div id="toast" role="status" aria-live="polite">Contact saved to your device</div>
 
+  <!-- ─── CHATBOT HTML ──────────────────────────────────────────── -->
+
+  <!-- Floating action button -->
+  <button class="chat-fab" id="chatFab" aria-label="Open chat" onclick="toggleChat()">
+    <i class="fa-solid fa-message fab-icon-open"></i>
+    <i class="fa-solid fa-xmark fab-icon-close"></i>
+    <span class="chat-badge" id="chatBadge">1</span>
+  </button>
+
+  <!-- Chat window -->
+  <div class="chat-window" id="chatWindow" role="dialog" aria-label="Support chat">
+
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-avatar">
+        <i class="fa-solid fa-bolt"></i>
+      </div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Axiom Assistant</div>
+        <div class="chat-header-status">Online now</div>
+      </div>
+      <button class="chat-header-close" aria-label="Close chat" onclick="toggleChat()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <!-- Footer: input + call fallback -->
+    <div class="chat-footer">
+      <div class="chat-input-row" id="chatInputRow" style="display:none;">
+        <input
+          type="text"
+          class="chat-input"
+          id="chatInput"
+          placeholder="Type your message…"
+          maxlength="300"
+          onkeydown="if(event.key==='Enter') sendCustomMessage()"
+          aria-label="Your message"
+        />
+        <button class="chat-send" id="chatSendBtn" onclick="sendCustomMessage()" aria-label="Send">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+      <a href="tel:+919999999999" class="chat-call-fallback">
+        <i class="fa-solid fa-phone"></i>
+        Query not resolved? Call the business
+      </a>
+    </div>
+
+  </div>
+
   <script>
-    /* ── vCard — EDIT ALL ── */
+    /* ── vCard ── */
     const VCARD = {
       fullName:     "Alexandra Morgan",
       nameParts:    "Morgan;Alexandra;;;",
@@ -634,6 +922,184 @@
       const t = document.getElementById("toast");
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    /* ─── CHATBOT LOGIC ─────────────────────────────────────────── */
+
+    const WHATSAPP_NUMBER = "919999999999";
+
+    /* Preset Q&A */
+    const PRESETS = [
+      {
+        label: "What services do you offer?",
+        answer: "Axiom Ventures provides end-to-end private equity advisory, growth-stage investments, strategic portfolio management, and board-level consulting — primarily in technology, fintech, and enterprise transformation across emerging markets."
+      },
+      {
+        label: "What is your investment focus?",
+        answer: "We focus on high-conviction, mid-market opportunities at the intersection of technology and enterprise change. Our target ticket size ranges from ₹10Cr to ₹200Cr, with a preference for sectors such as SaaS, climate tech, and healthcare innovation."
+      },
+      {
+        label: "How can I schedule a meeting?",
+        answer: "You can book a call directly via Calendly — tap the Schedule link in the Connect section above, or reach out on WhatsApp and Alexandra's team will arrange a time that works for you."
+      },
+      {
+        label: "I have another question",
+        answer: null   // triggers custom input
+      }
+    ];
+
+    let chatInitialised = false;
+    let chatOpen = false;
+
+    function toggleChat() {
+      chatOpen = !chatOpen;
+      const win  = document.getElementById("chatWindow");
+      const fab  = document.getElementById("chatFab");
+      const badge = document.getElementById("chatBadge");
+
+      win.classList.toggle("is-open", chatOpen);
+      fab.classList.toggle("is-open", chatOpen);
+
+      if (chatOpen) {
+        badge.classList.add("hidden");
+        if (!chatInitialised) {
+          chatInitialised = true;
+          initChat();
+        }
+      }
+    }
+
+    function initChat() {
+      /* Greeting after a short delay */
+      setTimeout(() => {
+        appendBotBubble("👋 Hi there! I'm the Axiom Ventures assistant. How can I help you today?");
+        setTimeout(showPresets, 600);
+      }, 300);
+    }
+
+    function showPresets() {
+      const msgs = document.getElementById("chatMessages");
+      const wrap = document.createElement("div");
+      wrap.className = "chat-chips";
+      wrap.id = "chatPresetChips";
+
+      PRESETS.forEach(preset => {
+        const btn = document.createElement("button");
+        btn.className = "chat-chip";
+        btn.textContent = preset.label;
+        btn.onclick = () => handlePreset(preset);
+        wrap.appendChild(btn);
+      });
+
+      msgs.appendChild(wrap);
+      scrollChat();
+    }
+
+    function handlePreset(preset) {
+      /* Remove chips */
+      const chips = document.getElementById("chatPresetChips");
+      if (chips) chips.remove();
+
+      /* Append user bubble */
+      appendUserBubble(preset.label);
+
+      if (preset.answer === null) {
+        /* "I have another question" — show input */
+        setTimeout(() => {
+          appendBotBubble("Of course! Please type your question below and I'll forward it to Alexandra via WhatsApp.");
+          showInputRow();
+        }, 500);
+      } else {
+        /* Show typing then answer */
+        const typingEl = appendTyping();
+        setTimeout(() => {
+          typingEl.remove();
+          appendBotBubble(preset.answer);
+          /* After any preset answer, offer custom input */
+          setTimeout(() => {
+            appendBotBubble("Is there anything else I can help with?");
+            setTimeout(showPresets, 400);
+          }, 800);
+        }, 1000);
+      }
+    }
+
+    function sendCustomMessage() {
+      const input = document.getElementById("chatInput");
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      input.value = "";
+      input.disabled = true;
+      document.getElementById("chatSendBtn").disabled = true;
+
+      /* Append user bubble */
+      appendUserBubble(msg);
+      hideInputRow();
+
+      /* Typing indicator */
+      const typingEl = appendTyping();
+
+      setTimeout(() => {
+        typingEl.remove();
+        appendBotBubble("Got it! I'm redirecting you to WhatsApp so Alexandra's team can respond personally. 📲");
+        setTimeout(() => {
+          const encoded = encodeURIComponent(msg);
+          window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank", "noopener");
+        }, 1200);
+      }, 900);
+    }
+
+    /* ── Helpers ── */
+
+    function appendBotBubble(text) {
+      const msgs = document.getElementById("chatMessages");
+      const el = document.createElement("div");
+      el.className = "chat-bubble chat-bubble-bot";
+      el.textContent = text;
+      msgs.appendChild(el);
+      scrollChat();
+      return el;
+    }
+
+    function appendUserBubble(text) {
+      const msgs = document.getElementById("chatMessages");
+      const el = document.createElement("div");
+      el.className = "chat-bubble chat-bubble-user";
+      el.textContent = text;
+      msgs.appendChild(el);
+      scrollChat();
+      return el;
+    }
+
+    function appendTyping() {
+      const msgs = document.getElementById("chatMessages");
+      const el = document.createElement("div");
+      el.className = "chat-typing";
+      el.innerHTML = "<span></span><span></span><span></span>";
+      msgs.appendChild(el);
+      scrollChat();
+      return el;
+    }
+
+    function showInputRow() {
+      const row = document.getElementById("chatInputRow");
+      const input = document.getElementById("chatInput");
+      const sendBtn = document.getElementById("chatSendBtn");
+      row.style.display = "flex";
+      input.disabled = false;
+      sendBtn.disabled = false;
+      setTimeout(() => input.focus(), 100);
+      scrollChat();
+    }
+
+    function hideInputRow() {
+      document.getElementById("chatInputRow").style.display = "none";
+    }
+
+    function scrollChat() {
+      const msgs = document.getElementById("chatMessages");
+      setTimeout(() => { msgs.scrollTop = msgs.scrollHeight; }, 50);
     }
   </script>
 </body>
